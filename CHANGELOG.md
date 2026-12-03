@@ -4,6 +4,9 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](http://keepachangelog.com/)
 and this project adheres to [Semantic Versioning](http://semver.org/).
 ## Unreleased
+### Changed
+- Update glesys-go to v8.7.0
+- `glesys_server` - Without `template`, new servers now use the `debian-stable` template instead of `Debian 11 (Bullseye)`.
 
 ## 0.19.0 - 2026-11-04
 ### Added
