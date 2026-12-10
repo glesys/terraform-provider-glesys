@@ -28,8 +28,8 @@ github.com/emirpasic/gods v1.18.1/go.mod h1:8tpGGwCnJ5H4r6BWwaV6OrWmMoPhUl5jm/FM
 github.com/fatih/color v1.13.0/go.mod h1:kLAiJbzzSOZDVNGyDpeOxJ47H46qBXwg5ILebYFFOfk=
 github.com/fatih/color v1.18.0 h1:S8gINlzdQ840/4pfAwic/ZE0djQEH3wM94VfqLTZcOM=
 github.com/fatih/color v1.18.0/go.mod h1:4FelSpRwEGDpQ12mAdzqdOukCy4u8WUtOY6lkT/6HfU=
-github.com/glesys/glesys-go/v8 v8.6.0 h1:9ppMxd+UX03YjuT3s1jVrA6uy00txtpz+YFigS4VNeQ=
-github.com/glesys/glesys-go/v8 v8.6.0/go.mod h1:g3M6esyBzijwiYR/5abDZqz5JkgOT0w8DpsoOvzyt9A=
+github.com/glesys/glesys-go/v8 v8.7.0 h1:s56dCnpoOOEdRsr8JrT+iDD0h4/TEmVjv7gEo2JG8rk=
+github.com/glesys/glesys-go/v8 v8.7.0/go.mod h1:g3M6esyBzijwiYR/5abDZqz5JkgOT0w8DpsoOvzyt9A=
 github.com/go-git/gcfg v1.5.1-0.20230307220236-3a3c6141e376 h1:+zs/tPmkDkHx3U66DAb0lQFJrpS6731Oaa12ikc+DiI=
 github.com/go-git/gcfg v1.5.1-0.20230307220236-3a3c6141e376/go.mod h1:an3vInlBmSxCcxctByoQdvwPiA7DTK7jaaFDBTtu0ic=
 github.com/go-git/go-billy/v5 v5.9.0 h1:jItGXszUDRtR/AlferWPTMN4j38BQ88XnXKbilmmBPA=
