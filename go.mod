@@ -3,7 +3,7 @@ module github.com/glesys/terraform-provider-glesys
 go 1.26.0
 
 require (
-	github.com/glesys/glesys-go/v8 v8.6.0
+	github.com/glesys/glesys-go/v8 v8.7.0
 	github.com/hashicorp/terraform-plugin-sdk/v2 v2.41.1
 )
 
