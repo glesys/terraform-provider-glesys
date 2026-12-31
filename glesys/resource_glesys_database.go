@@ -5,6 +5,7 @@ import (
 	"fmt"
 	"strconv"
 	"strings"
+	"sync"
 	"time"
 
 	"github.com/glesys/glesys-go/v8"
@@ -242,4 +243,33 @@ func databaseStateRefresh(ctx context.Context, d *schema.ResourceData, m interfa
 
 		return database, strconv.FormatBool(database.Status == attr), nil
 	}
+}
+
+var databaseInstanceLocks sync.Map
+
+// lockDatabaseInstance serializes operations (users, instance databases) against
+// a single DBaaS instance. It returns the matching unlock function.
+func lockDatabaseInstance(instanceID string) func() {
+	mu, _ := databaseInstanceLocks.LoadOrStore(instanceID, &sync.Mutex{})
+	mu.(*sync.Mutex).Lock()
+	return mu.(*sync.Mutex).Unlock
+}
+
+// waitForDatabaseInstanceRunning waits until the DBaaS instance reports status RUNNING.
+func waitForDatabaseInstanceRunning(ctx context.Context, client *glesys.Client, instanceID string) error {
+	stateConf := &retry.StateChangeConf{
+		Pending: []string{"false"},
+		Target:  []string{"true"},
+		Refresh: func() (interface{}, string, error) {
+			database, err := client.Databases.Details(ctx, instanceID)
+			if err != nil {
+				return nil, "", fmt.Errorf("error retrieving Database (%s): %s", instanceID, err)
+			}
+			return database, strconv.FormatBool(database.Status == "RUNNING"), nil
+		},
+		Timeout:    20 * time.Minute,
+		MinTimeout: 3 * time.Second,
+	}
+	_, err := stateConf.WaitForStateContext(ctx)
+	return err
 }
